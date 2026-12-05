@@ -4,7 +4,106 @@ import Navbar from '@/components/Navbar';
 import MouseGlow from '@/components/MouseGlow';
 import { useUser } from '@clerk/nextjs';
 import { useState, useEffect } from 'react';
-import { Leaf, Globe, Bot, Handshake, Sparkles, Shield, Users, Camera, Heart, Mail, Phone, CheckCircle2 } from 'lucide-react';
+import {
+  Leaf,
+  Globe,
+  Bot,
+  Handshake,
+  Sparkles,
+  ShieldCheck,
+  Users,
+  Camera,
+  Heart,
+  Mail,
+  Phone,
+  CheckCircle2,
+  FileText,
+  ClipboardList,
+  Palette,
+} from 'lucide-react';
+
+interface FeatureItem {
+  icon: React.ReactNode;
+  badge: string;
+  title: string;
+  description: string;
+  highlights: string;
+}
+
+const FEATURES: FeatureItem[] = [
+  {
+    icon: <Bot size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Gemini AI',
+    title: '24/7 AI Companion',
+    description:
+      'Connect with Echo, your compassionate AI friend trained in mindful communication. Access instant, private, and non-judgmental grounding whenever you need support, day or night.',
+    highlights: 'Always Available • Empathetic Listening • Immediate Grounding',
+  },
+  {
+    icon: <FileText size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Telehealth Rx',
+    title: 'Digital Prescriptions on Echo Letterhead',
+    description:
+      'Licensed doctors prescribe tailored medication plans on official Echo letterhead with digital signatures and verification seals, delivered directly as PDFs into patient chat.',
+    highlights: 'Echo Letterhead PDF • Digital Signature • Direct Chat Delivery',
+  },
+  {
+    icon: <Handshake size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Live Presence',
+    title: 'Verified Doctors & Peer Network',
+    description:
+      'Connect in real time with verified doctors and compassionate peer volunteers. Filter by live online status, send secure connection handshakes, and message instantly.',
+    highlights: 'Live Online Status • Verified Doctors • Peer Volunteers',
+  },
+  {
+    icon: <ClipboardList size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Care Plans',
+    title: 'Guided Wellness Task Assignments',
+    description:
+      'Doctors and peer volunteers can select patients and assign structured daily self-care tasks, therapy exercises, and mindfulness goals tracked directly in your personal dashboard.',
+    highlights: 'Targeted Assignments • Progress Tracking • Daily Routines',
+  },
+  {
+    icon: <ShieldCheck size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: '3-Strike Guard',
+    title: 'AI Moderation & Clinical Privacy',
+    description:
+      'Multi-layer AI moderation screens support chats in real time with an automated 3-strike policy, while strict PII masking keeps your email ID completely hidden from doctors and volunteers.',
+    highlights: 'Zero Email Exposure • 3-Strike Safety • Verified Encryption',
+  },
+  {
+    icon: <Sparkles size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Mind & Body',
+    title: 'The Serenity Sanctuary',
+    description:
+      'Reclaim inner calm inside our digital oasis with sensory relaxation games, spiritual audio discourses, guided breathing tools, and an AI Personal Exercise Trainer powered by Groq.',
+    highlights: 'AI Workout Trainer • Audio Discourses • Sensory Games',
+  },
+  {
+    icon: <Users size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Media Feed',
+    title: 'Global Support Community',
+    description:
+      'Step into an uplifting space of shared stories. Browse or share anonymous reflections, high-speed community photos, and smooth streaming videos with people who truly understand.',
+    highlights: 'Anonymous Sharing • Photo & Video Feed • Peer Strength',
+  },
+  {
+    icon: <Camera size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Emotion AI',
+    title: 'AI Face Scan & Mood Analytics',
+    description:
+      'Track your emotional journey with browser-run facial emotion detection via webcam or photo upload, daily wellness check-ins, and visual mood history charts.',
+    highlights: 'Client-Side Face Scan • Daily Check-Ins • Visual Trends',
+  },
+  {
+    icon: <Palette size={28} style={{ color: 'var(--echo-primary-light)' }} />,
+    badge: 'Personalization',
+    title: '5 Dynamic Sanctuary Themes',
+    description:
+      'Tailor your healing environment to match your emotional state with Celestial Twilight, Deep Forest Sanctuary, Amber Serenity, Deep Ocean Calm, and Northern Lights.',
+    highlights: '5 Mood Themes • Light & Dark Modes • Ambient Glass UI',
+  },
+];
 
 export default function HomePage() {
   const { user, isLoaded } = useUser();
@@ -140,83 +239,93 @@ export default function HomePage() {
       </section>
 
       {/* Detailed Features Section */}
-      <section style={{ padding: '4rem 1.5rem 8rem', background: 'var(--echo-bg)', position: 'relative' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+      <section id="features" style={{ padding: '4rem 1.5rem 8rem', background: 'var(--echo-bg)', position: 'relative' }}>
+        <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '4.5rem' }}>
+            <div className="glass-light" style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              padding: '0.4rem 1rem',
+              borderRadius: '999px',
+              marginBottom: '1.25rem',
+              fontSize: '0.8125rem',
+              fontWeight: '700',
+              color: 'var(--echo-primary-light)',
+              border: '1px solid rgba(var(--echo-primary-rgb), 0.25)',
+            }}>
+              <Sparkles size={14} /> Complete Mental Wellness Ecosystem
+            </div>
             <h2 className="gradient-text" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '900', marginBottom: '1.25rem', letterSpacing: '-0.03em' }}>
               Designed for Your Mental Wellbeing
             </h2>
-            <p style={{ color: 'var(--echo-text-muted)', maxWidth: '600px', margin: '0 auto', fontSize: '1.125rem', lineHeight: '1.6' }}>
-              We have meticulously crafted an ecosystem where advanced technology and human empathy converge to provide the comprehensive, zero-cost support you deserve.
+            <p style={{ color: 'var(--echo-text-muted)', maxWidth: '640px', margin: '0 auto', fontSize: '1.125rem', lineHeight: '1.6' }}>
+              We have meticulously crafted an ecosystem where clinical care, digital prescriptions, AI empathy, and peer support converge at zero cost.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
-            <div className="echo-card glass-panel" style={{ padding: '3rem', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center' }}>
-                <Bot size={40} style={{ color: 'var(--echo-primary-light)' }} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '1rem' }}>24/7 AI Companion</h3>
-              <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                Connect with Echo, your compassionate AI companion trained in mindful communication. Access instant, private, and non-judgmental comfort whenever you need it, night or day.
-              </p>
-              <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.875rem' }}>Always Available • Non-Judgmental • Immediate Support</div>
-            </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+            {FEATURES.map((feature) => (
+              <div
+                key={feature.title}
+                className="echo-card glass-panel"
+                style={{
+                  padding: '2.25rem',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', gap: '0.75rem' }}>
+                    <div
+                      style={{
+                        width: '52px',
+                        height: '52px',
+                        borderRadius: '14px',
+                        background: 'var(--echo-primary-low)',
+                        border: '1px solid var(--echo-border)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {feature.icon}
+                    </div>
+                    <span
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: '700',
+                        padding: '0.3rem 0.75rem',
+                        borderRadius: '999px',
+                        background: 'var(--echo-primary-low)',
+                        color: 'var(--echo-primary-light)',
+                        border: '1px solid rgba(var(--echo-primary-rgb), 0.2)',
+                        letterSpacing: '0.02em',
+                      }}
+                    >
+                      {feature.badge}
+                    </span>
+                  </div>
 
-            <div className="echo-card glass-panel" style={{ padding: '3rem' }}>
-              <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center' }}>
-                <Handshake size={40} style={{ color: 'var(--echo-primary-light)' }} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '1rem' }}>Professional & Peer Network</h3>
-              <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                Bridge the gap with human empathy. Consult verified medical practitioners or connect with dedicated peer volunteers who are ready to listen, share, and support you on your path.
-              </p>
-              <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.875rem' }}>Verified Doctors • Peer Volunteers • Active Support</div>
-            </div>
+                  <h3 style={{ fontSize: '1.35rem', fontWeight: '800', marginBottom: '0.85rem', color: 'var(--echo-text)', lineHeight: '1.3' }}>
+                    {feature.title}
+                  </h3>
+                  <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+                    {feature.description}
+                  </p>
+                </div>
 
-            <div className="echo-card glass-panel" style={{ padding: '3rem' }}>
-              <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center' }}>
-                <Sparkles size={40} style={{ color: 'var(--echo-primary-light)' }} />
+                <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--echo-border)' }}>
+                  <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.8125rem' }}>
+                    {feature.highlights}
+                  </div>
+                </div>
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '1rem' }}>The Serenity Sanctuary</h3>
-              <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                Reclaim your inner calm inside our digital oasis. Experience interactive sensory games, customized deep breathing guides, calming audio soundscapes, and our custom AI Personal Exercise Trainer.
-              </p>
-              <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.875rem' }}>AI Workout Trainer • Soundscapes • Guided Breathing</div>
-            </div>
-
-            <div className="echo-card glass-panel" style={{ padding: '3rem' }}>
-              <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center' }}>
-                <Shield size={40} style={{ color: 'var(--echo-primary-light)' }} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '1rem' }}>Complete Anonymity & Security</h3>
-              <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                Your healing journey is secure. We use advanced client-side processing and secure data standards so you can speak your truth and track your mental health with complete peace of mind.
-              </p>
-              <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.875rem' }}>100% Private • Local Processing • Secure Data</div>
-            </div>
-
-            <div className="echo-card glass-panel" style={{ padding: '3rem' }}>
-              <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center' }}>
-                <Users size={40} style={{ color: 'var(--echo-primary-light)' }} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '1rem' }}>Global Support Community</h3>
-              <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                Step into a sanctuary of shared stories. Browse anonymous community posts, write down your thoughts, and find strength in a supportive community that understands your daily weight.
-              </p>
-              <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.875rem' }}>Anonymous Sharing • Shared Wisdom • Peer Connections</div>
-            </div>
-
-            <div className="echo-card glass-panel" style={{ padding: '3rem' }}>
-              <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center' }}>
-                <Camera size={40} style={{ color: 'var(--echo-primary-light)' }} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '1rem' }}>AI Face Scan & Mood Analytics</h3>
-              <p style={{ color: 'var(--echo-text-muted)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-                Track your emotional growth. Scan your facial expressions in real-time with browser-run AI, log daily questionnaires, and view detailed progress trends to recognize your healing patterns.
-              </p>
-              <div style={{ color: 'var(--echo-primary-light)', fontWeight: '700', fontSize: '0.875rem' }}>Real-Time Face Scan • Guided Assessments • Visual Trends</div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

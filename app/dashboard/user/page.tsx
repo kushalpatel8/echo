@@ -7,6 +7,7 @@ import Link from 'next/link';
 import ThemeToggle from '@/components/ThemeToggle';
 import MobileDashboard from '@/components/MobileDashboard';
 import BackButton from '@/components/BackButton';
+import DailySerenityWidget from '@/components/DailySerenityWidget';
 import { LayoutDashboard, CheckSquare, BarChart2, User, LogOut, Sparkles, Heart, Clock, Menu, Pill, FileText, ExternalLink, Trash2 } from 'lucide-react';
 import { formatName } from '@/lib/utils';
 import { DASH_THEMES, type DashTheme } from '@/moodthemes';
@@ -286,14 +287,31 @@ export default function UserDashboard() {
                 <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '220px', height: '220px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.12, filter: 'blur(35px)', pointerEvents: 'none' }} />
                 <div style={{ position: 'relative', zIndex: 2 }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.875rem', borderRadius: '999px', background: 'var(--echo-surface-2)', color: 'var(--echo-primary)', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-                    <Sparkles size={13} /><span>Your Sanctuary</span>
+                    <Sparkles size={13} /><span>Your Peaceful Sanctuary</span>
                   </div>
-                  <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.5rem' }}>
-                    Welcome back, <span style={{ color: currentTheme.primary }}>{(dbUser?.name as string)?.split(' ')[0] || 'Friend'}</span> 👋
+                  <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.75rem' }}>
+                    Welcome home, <span style={{ color: currentTheme.primary }}>{(dbUser?.name as string)?.split(' ')[0] || 'Friend'}</span> ✨
                   </h1>
-                  <p style={{ color: 'var(--echo-text-muted)', fontSize: '1.0625rem', lineHeight: '1.6', marginBottom: '2rem', maxWidth: '600px', margin: '0 auto 2rem' }}>
-                    You have <strong style={{ color: currentTheme.primary }}>{pendingTasks}</strong> pending task{pendingTasks !== 1 ? 's' : ''} today. Take a breath — you're doing great.
+                  <p style={{ color: 'var(--echo-text-muted)', fontSize: '1.0625rem', lineHeight: '1.7', margin: '0 auto 1.25rem', maxWidth: '640px' }}>
+                    Every quiet step forward matters. Whether you&apos;re here to reflect, follow your care plan, or simply catch your breath, this safe space belongs entirely to you.
                   </p>
+                  <div style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.5rem 1.15rem',
+                    borderRadius: '999px',
+                    background: 'var(--echo-surface-2)',
+                    border: '1px solid var(--echo-border)',
+                    fontSize: '0.875rem',
+                    color: 'var(--echo-text-muted)',
+                    marginBottom: '2rem',
+                  }}>
+                    <Heart size={14} style={{ color: currentTheme.primary }} />
+                    <span>
+                      You have <strong style={{ color: currentTheme.primary }}>{pendingTasks}</strong> pending task{pendingTasks !== 1 ? 's' : ''} today — take things gently, one moment at a time.
+                    </span>
+                  </div>
                   <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                     {[
                       { label: 'Pending', value: pendingTasks, icon: <Clock size={18} />, color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.25)' },
@@ -348,6 +366,14 @@ export default function UserDashboard() {
                 );
               })()}
 
+              {/* Interactive Breathing & Daily Affirmation */}
+              <DailySerenityWidget
+                role="user"
+                primaryColor={currentTheme.primary}
+                secondaryColor={currentTheme.secondary}
+                glowColor={currentTheme.glow}
+              />
+
               {/* Quick-action Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.25rem' }}>
                 {[
@@ -362,18 +388,25 @@ export default function UserDashboard() {
                 ].map((a, i) => (
                   <Link key={a.href} href={a.href} style={{ textDecoration: 'none' }}>
                     <div className="glass echo-card" style={{
-                      padding: '1.5rem', borderRadius: '20px',
-                      border: '1px solid var(--echo-border)', background: 'var(--echo-surface)',
-                      display: 'flex', flexDirection: 'column', gap: '0.5rem',
-                      height: '100%', cursor: 'pointer',
+                      padding: '1.5rem', borderRadius: '22px',
+                      border: `1px solid ${a.color}30`, background: 'var(--echo-surface)',
+                      display: 'flex', flexDirection: 'column', gap: '0.6rem',
+                      height: '100%', cursor: 'pointer', position: 'relative', overflow: 'hidden',
                       animation: `fade-in-up 0.45s ease both`,
                       animationDelay: `${i * 50}ms`,
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                        <span style={{ fontSize: '1.875rem' }}>{a.emoji}</span>
+                        <div style={{
+                          width: '46px', height: '46px', borderRadius: '14px',
+                          background: `${a.color}18`, border: `1px solid ${a.color}35`,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem',
+                        }}>
+                          {a.emoji}
+                        </div>
+                        <span style={{ fontSize: '0.75rem', fontWeight: '700', color: a.color }}>Explore →</span>
                       </div>
-                      <div style={{ fontWeight: '700', fontSize: '1rem', color: 'var(--echo-text)' }}>{a.label}</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--echo-text-muted)' }}>{a.desc}</div>
+                      <div style={{ fontWeight: '800', fontSize: '1.025rem', color: 'var(--echo-text)' }}>{a.label}</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--echo-text-muted)', lineHeight: '1.45' }}>{a.desc}</div>
                     </div>
                   </Link>
                 ))}

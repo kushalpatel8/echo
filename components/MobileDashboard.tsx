@@ -94,13 +94,13 @@ export default function MobileDashboard() {
         <div className="mdb-hero-inner">
           <span className="mdb-hero-badge">
             <Sparkles size={13} strokeWidth={2} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '5px' }} />
-            Your sanctuary
+            Your peaceful sanctuary
           </span>
           <h1 className="mdb-hero-title">
-            Welcome to<br />
+            Welcome home to<br />
             <span className="gradient-text">Echo</span>
           </h1>
-          <p className="mdb-hero-sub">How are you feeling today?</p>
+          <p className="mdb-hero-sub">Take a slow breath — you are safe, heard, and never walking alone.</p>
         </div>
       </div>
 

@@ -12,6 +12,7 @@ import { formatName } from '@/lib/utils';
 import { DASH_THEMES, type DashTheme } from '@/moodthemes';
 import TaskAssignmentSection from '@/components/TaskAssignmentSection';
 import DoctorMedicationSection from '@/components/DoctorMedicationSection';
+import DailySerenityWidget from '@/components/DailySerenityWidget';
 
 type Tab = 'overview' | 'patients' | 'requests' | 'tasks' | 'medication' | 'profile';
 
@@ -335,12 +336,14 @@ export default function DoctorDashboard() {
                   <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '200px', height: '200px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.12, filter: 'blur(35px)', pointerEvents: 'none' }} />
                   <div style={{ position: 'relative', zIndex: 2 }}>
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.875rem', borderRadius: '999px', background: 'var(--echo-surface-2)', color: 'var(--echo-primary)', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-                      <Sparkles size={13} /><span>Doctor Command Center</span>
+                      <Sparkles size={13} /><span>Doctor Sanctuary &amp; Care Hub</span>
                     </div>
-                    <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.5rem' }}>
-                      Welcome, Dr. <span style={{ color: currentTheme.primary }}>{(dbUser?.name as string)?.split(' ')[0] || 'Doctor'}</span> 👨‍⚕️
+                    <h1 style={{ fontSize: 'clamp(1.65rem, 3.5vw, 2.5rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.75rem' }}>
+                      Welcome back, Dr. <span style={{ color: currentTheme.primary }}>{(dbUser?.name as string)?.split(' ')[0] || 'Doctor'}</span> 🩺
                     </h1>
-                    <p style={{ color: 'var(--echo-text-muted)', fontSize: '1rem', marginBottom: '2rem', margin: '0 auto 2rem', maxWidth: '600px' }}>You are making a profound impact on mental health worldwide.</p>
+                    <p style={{ color: 'var(--echo-text-muted)', fontSize: '1.05rem', lineHeight: '1.7', margin: '0 auto 2rem', maxWidth: '640px' }}>
+                      Thank you for bringing clinical wisdom, empathy, and healing clarity to those seeking hope. Every consultation, care task, and prescription you share lights someone&apos;s path forward.
+                    </p>
                     <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', marginBottom: '2rem', justifyContent: 'center' }}>
                       {[
                         { label: 'Active Patients', value: activePatients, color: '#67e8f9', bg: 'rgba(103,232,249,0.12)', border: 'rgba(103,232,249,0.25)' },
@@ -365,6 +368,55 @@ export default function DoctorDashboard() {
                       </a>
                     )}
                   </div>
+                </div>
+
+                {/* Doctor Mindful Pause & Daily Reflection */}
+                <DailySerenityWidget
+                  role="doctor"
+                  primaryColor={currentTheme.primary}
+                  secondaryColor={currentTheme.secondary}
+                  glowColor={currentTheme.glow}
+                />
+
+                {/* Doctor Quick Command Cards */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem' }}>
+                  {[
+                    { targetTab: 'medication' as Tab, emoji: '💊', title: 'Prescribe Medicine', desc: 'Write signed Rx on Echo letterhead PDF & send to chat', color: '#0d9488' },
+                    { targetTab: 'tasks' as Tab, emoji: '📋', title: 'Assign Care Tasks', desc: 'Select a patient & create structured wellness routines', color: '#22c55e' },
+                    { targetTab: 'patients' as Tab, emoji: '👥', title: 'Patient Chats', desc: `${activePatients} active consultation conversation${activePatients !== 1 ? 's' : ''}`, color: '#67e8f9' },
+                    { targetTab: 'requests' as Tab, emoji: '📥', title: 'Pending Handshakes', desc: `${pendingRequests} incoming connection request${pendingRequests !== 1 ? 's' : ''}`, color: '#fbbf24' },
+                  ].map((item) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => setTab(item.targetTab)}
+                      className="glass echo-card"
+                      style={{
+                        padding: '1.5rem',
+                        borderRadius: '22px',
+                        border: `1px solid ${item.color}30`,
+                        background: 'var(--echo-surface)',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.55rem',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                        <div style={{
+                          width: '44px', height: '44px', borderRadius: '13px',
+                          background: `${item.color}18`, border: `1px solid ${item.color}35`,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.35rem',
+                        }}>
+                          {item.emoji}
+                        </div>
+                        <span style={{ fontSize: '0.75rem', fontWeight: '700', color: item.color }}>Open →</span>
+                      </div>
+                      <div style={{ fontWeight: '800', fontSize: '1rem', color: 'var(--echo-text)' }}>{item.title}</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--echo-text-muted)', lineHeight: '1.45' }}>{item.desc}</div>
+                    </button>
+                  ))}
                 </div>
               </div>
             )}

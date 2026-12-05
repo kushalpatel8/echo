@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import BackButton from '@/components/BackButton';
-import { Globe, Heart, Shield, Zap, Info, DollarSign, Sparkles } from 'lucide-react';
+import { Globe, Heart, ShieldCheck, Zap, Sparkles, FileText, Bot, Users, Lock, Clock } from 'lucide-react';
 import { ROOM_THEMES, type RoomTheme } from '@/moodthemes';
 
 export default function CharityPage() {
@@ -168,47 +168,47 @@ export default function CharityPage() {
 
       {/* Main Container */}
       <main style={{ flex: 1, padding: '3.5rem 1.5rem', maxWidth: '1200px', margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
-        
+
         {/* Hero Section */}
-        <div className="glass hide-mobile" style={{
-          padding: '2.5rem', borderRadius: '28px',
+        <div className="glass" style={{
+          padding: 'clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem)', borderRadius: '28px',
           border: '1px solid var(--echo-border)', background: 'var(--echo-surface)',
           boxShadow: `0 25px 60px rgba(0,0,0,0.12), 0 0 40px ${currentTheme.glow}`,
-          marginBottom: '4rem', position: 'relative', overflow: 'hidden',
+          marginBottom: '3.5rem', position: 'relative', overflow: 'hidden',
           textAlign: 'center'
         }}>
           <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '220px', height: '220px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.12, filter: 'blur(35px)', pointerEvents: 'none' }} />
           <div style={{ position: 'relative', zIndex: 2 }}>
-            <div 
-              style={{ 
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                gap: '0.4rem', 
-                padding: '0.35rem 0.875rem', 
-                borderRadius: '999px', 
-                background: 'var(--echo-surface-2)', 
-                color: currentTheme.primary, 
-                fontSize: '0.75rem', 
-                fontWeight: '700', 
-                textTransform: 'uppercase', 
-                letterSpacing: '0.08em', 
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.35rem 0.875rem',
+                borderRadius: '999px',
+                background: 'var(--echo-surface-2)',
+                color: currentTheme.primary,
+                fontSize: '0.75rem',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
                 marginBottom: '1rem',
                 border: `1px solid ${currentTheme.primary}30`
               }}
             >
               <Sparkles size={13} />
-              <span>Global Impact Cause</span>
+              <span>Open-Access Mental Healthcare Mission</span>
             </div>
 
             <h1 style={{
-              fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
+              fontSize: 'clamp(1.75rem, 4.5vw, 2.75rem)',
               fontWeight: '900',
               lineHeight: '1.15',
               letterSpacing: '-0.03em',
-              marginBottom: '1rem',
+              marginBottom: '1.15rem',
               color: 'var(--echo-text)'
             }}>
-              Our <span 
+              Our <span
                 key={roomTheme}
                 style={{
                   background: `linear-gradient(135deg, ${currentTheme.primary}, ${currentTheme.secondary})`,
@@ -219,33 +219,60 @@ export default function CharityPage() {
                 }}
               >
                 Mission
-              </span> for a Better Tomorrow
+              </span> for Accessible Healing
             </h1>
 
             <p style={{
-              fontSize: 'clamp(1rem, 3.5vw, 1.15rem)',
+              fontSize: 'clamp(0.95rem, 3vw, 1.15rem)',
               color: 'var(--echo-text-muted)',
               lineHeight: '1.7',
-              maxWidth: '700px',
-              margin: '0 auto'
+              maxWidth: '760px',
+              margin: '0 auto 2rem'
             }}>
-              At ECHO, we believe mental health support is a basic human right. We bridge the gap between technology and human compassion to help everyone find their voice, completely cost-free.
+              At ECHO, we believe compassionate mental healthcare is a fundamental human right not a luxury. Every contribution keeps our entire sanctuary free for patients worldwide: from 24/7 AI companions and peer volunteer listeners to verified doctor consultations, digitally signed prescriptions, and guided recovery plans.
             </p>
+
+            <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              {[
+                { icon: <Heart size={14} />, label: '100% Free for Patients' },
+                { icon: <Lock size={14} />, label: 'Strict Email & PII Privacy' },
+                { icon: <ShieldCheck size={14} />, label: 'AI-Moderated Safe Space' },
+              ].map(pill => (
+                <div
+                  key={pill.label}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    padding: '0.45rem 0.9rem',
+                    borderRadius: '999px',
+                    background: 'var(--echo-surface-2)',
+                    border: '1px solid var(--echo-border)',
+                    fontSize: '0.8rem',
+                    fontWeight: '600',
+                    color: 'var(--echo-text)',
+                  }}
+                >
+                  <span style={{ color: currentTheme.primary, display: 'inline-flex' }}>{pill.icon}</span>
+                  <span>{pill.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Info Grid */}
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-          gap: '2rem', 
-          marginBottom: '5rem'
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gap: '2rem',
+          marginBottom: '4rem'
         }}>
           {/* Card 1: Our Mission */}
-          <div 
-            className="glass" 
-            style={{ 
-              padding: '2.5rem 2rem', 
+          <div
+            className="glass"
+            style={{
+              padding: '2.5rem 2rem',
               borderRadius: '28px',
               border: '1px solid var(--echo-border)',
               background: 'var(--echo-surface)',
@@ -255,53 +282,53 @@ export default function CharityPage() {
             }}
           >
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: `linear-gradient(90deg, ${currentTheme.primary}, ${currentTheme.secondary})` }} />
-            
-            <div style={{ 
-              width: '56px', 
-              height: '56px', 
-              borderRadius: '16px', 
-              background: `${currentTheme.primary}15`, 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
+
+            <div style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '16px',
+              background: `${currentTheme.primary}15`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               marginBottom: '1.5rem',
               color: currentTheme.primary
             }}>
               <Heart size={28} />
             </div>
 
-            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--echo-text)' }}>Our Mission</h2>
-            
-            <ul style={{ 
-              listStyle: 'none', 
-              padding: 0, 
-              color: 'var(--echo-text-muted)', 
+            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--echo-text)' }}>What We Stand For</h2>
+
+            <ul style={{
+              listStyle: 'none',
+              padding: 0,
+              color: 'var(--echo-text-muted)',
               lineHeight: '1.7',
             }}>
               <li style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Democratize Healthcare</strong>: We provide world-class, zero-cost support to anyone, breaking financial barriers.</span>
+                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Zero-Cost Care Access</strong>: Anyone can speak with an AI companion, connect with peer volunteers, or consult verified doctors without paywalls.</span>
               </li>
               <li style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Empathetic Tech</strong>: We blend advanced AI companions with dedicated human volunteers to create a 24/7 ecosystem.</span>
+                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Digital Telehealth Prescriptions</strong>: Doctors issue signed prescriptions on official Echo letterhead directly to patient chats with zero consultation fees.</span>
               </li>
               <li style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Absolute Sanctuary</strong>: We offer anonymous, judgment-free space to speak with complete confidentiality.</span>
+                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Confidentiality First</strong>: Patient email addresses remain strictly masked from helpers, ensuring true anonymity throughout treatment and task tracking.</span>
               </li>
               <li style={{ display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Global Support</strong>: We unify listeners and certified experts worldwide under a shared healing mission.</span>
+                <span style={{ color: currentTheme.primary, fontWeight: 'bold' }}>✓</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Proactive Safety Guardrails</strong>: Real-time AI moderation protects every conversation with automated enforcement against harmful behavior.</span>
               </li>
             </ul>
           </div>
 
           {/* Card 2: Why ECHO is Needed */}
-          <div 
-            className="glass" 
-            style={{ 
-              padding: '2.5rem 2rem', 
+          <div
+            className="glass"
+            style={{
+              padding: '2.5rem 2rem',
               borderRadius: '28px',
               border: '1px solid var(--echo-border)',
               background: 'var(--echo-surface)',
@@ -311,58 +338,124 @@ export default function CharityPage() {
             }}
           >
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: `linear-gradient(90deg, ${currentTheme.secondary}, ${currentTheme.primary})` }} />
-            
-            <div style={{ 
-              width: '56px', 
-              height: '56px', 
-              borderRadius: '16px', 
-              background: `${currentTheme.secondary}15`, 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
+
+            <div style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '16px',
+              background: `${currentTheme.secondary}15`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               marginBottom: '1.5rem',
               color: currentTheme.secondary
             }}>
-              <Shield size={28} />
+              <ShieldCheck size={28} />
             </div>
 
-            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--echo-text)' }}>Why ECHO is Needed</h2>
-            
-            <ul style={{ 
-              listStyle: 'none', 
-              padding: 0, 
-              color: 'var(--echo-text-muted)', 
+            <h2 style={{ fontSize: '1.6rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--echo-text)' }}>Why Your Support Matters</h2>
+
+            <ul style={{
+              listStyle: 'none',
+              padding: 0,
+              color: 'var(--echo-text-muted)',
               lineHeight: '1.7',
             }}>
               <li style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Cost Barriers</strong>: Professional mental healthcare is a luxury, excluding millions in deep economic need.</span>
+                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Removing Cost Barriers</strong>: Traditional therapy and clinical consultations price out millions who urgently need compassionate care.</span>
               </li>
               <li style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Wait times</strong>: Clinical wait lists take months. Our AI and volunteers respond instantly in critical times.</span>
+                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>No Months-Long Waitlists</strong>: Live presence tracking connects users to active helpers right away alongside 24/7 AI grounding.</span>
               </li>
               <li style={{ marginBottom: '1.25rem', display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Stigma Barriers</strong>: Fear of labels keeps individuals silent. Absolute anonymity breaks this shell.</span>
+                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Overcoming Social Stigma</strong>: Privacy-safe accounts and anonymous community reflections let people seek help without fear of judgment.</span>
               </li>
               <li style={{ display: 'flex', gap: '0.75rem' }}>
-                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span> 
-                <span><strong style={{ color: 'var(--echo-text)' }}>Midnight Struggles</strong>: Crisis has no business hours. ECHO is alive through the quietest hours.</span>
+                <span style={{ color: currentTheme.secondary, fontWeight: 'bold' }}>✦</span>
+                <span><strong style={{ color: 'var(--echo-text)' }}>Care Through Every Hour</strong>: Mental distress does not follow clinic schedules, ECHO remains open through late-night crises.</span>
               </li>
             </ul>
           </div>
         </div>
 
+        {/* Where Contributions Go */}
+        <div style={{ marginBottom: '4.5rem' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
+            <h2 style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2rem)', fontWeight: '900', color: 'var(--echo-text)', marginBottom: '0.6rem', letterSpacing: '-0.02em' }}>
+              How Your Contribution Sustains ECHO
+            </h2>
+            <p style={{ color: 'var(--echo-text-muted)', maxWidth: '620px', margin: '0 auto', fontSize: '0.975rem', lineHeight: '1.6' }}>
+              Support directly powers the cloud infrastructure, clinical tools, and safety systems that keep help free for every user.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+            {[
+              {
+                icon: <Bot size={22} />,
+                title: '24/7 AI & Safety Engines',
+                desc: 'Funds Echo conversational companions, Echo workout generation, and real-time 3-strike chat moderation.',
+              },
+              {
+                icon: <FileText size={22} />,
+                title: 'Telehealth & Prescriptions',
+                desc: 'Supports verified doctor consultations, signed PDF prescription generation, and structured patient care tasks.',
+              },
+              {
+                icon: <Clock size={22} />,
+                title: 'Live Presence & Messaging',
+                desc: 'Maintains sub-second Redis presence tracking, secure chat storage, and responsive community spaces.',
+              },
+              {
+                icon: <Users size={22} />,
+                title: 'Community & Sanctuary Media',
+                desc: 'Sustains cloud media streaming, calming audio discourses, facial mood analytics, and relaxation experiences.',
+              },
+            ].map(item => (
+              <div
+                key={item.title}
+                className="glass"
+                style={{
+                  padding: '1.75rem 1.5rem',
+                  borderRadius: '22px',
+                  border: '1px solid var(--echo-border)',
+                  background: 'var(--echo-surface)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem',
+                }}
+              >
+                <div style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '12px',
+                  background: `${currentTheme.primary}15`,
+                  color: currentTheme.primary,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                  {item.icon}
+                </div>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: '800', color: 'var(--echo-text)', margin: 0 }}>{item.title}</h3>
+                <p style={{ fontSize: '0.875rem', color: 'var(--echo-text-muted)', lineHeight: '1.6', margin: 0 }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Donation Scan Area */}
-        <div 
-          className="glass" 
-          style={{ 
-            textAlign: 'center', 
-            padding: '3.5rem 2rem', 
+        <div
+          className="glass"
+          style={{
+            textAlign: 'center',
+            padding: 'clamp(2.25rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem)',
             background: 'var(--echo-surface)',
             border: '1px solid var(--echo-border)',
-            maxWidth: '700px',
+            maxWidth: '720px',
             margin: '0 auto',
             borderRadius: '32px',
             boxShadow: `0 20px 50px rgba(0, 0, 0, 0.15), 0 0 30px ${currentTheme.glow}`,
@@ -373,7 +466,7 @@ export default function CharityPage() {
           <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '150px', height: '150px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.15, filter: 'blur(20px)' }} />
 
           <h3 style={{ fontSize: '2rem', fontWeight: '900', marginBottom: '1rem', color: 'var(--echo-text)', letterSpacing: '-0.01em' }}>
-            Support Our <span 
+            Support Our <span
               key={roomTheme}
               style={{
                 background: `linear-gradient(135deg, ${currentTheme.primary}, ${currentTheme.secondary})`,
@@ -386,11 +479,11 @@ export default function CharityPage() {
               Cause
             </span>
           </h3>
-          
-          <p style={{ color: 'var(--echo-text-muted)', marginBottom: '2.5rem', lineHeight: '1.6', fontSize: '1rem', maxWidth: '500px', margin: '0 auto 2.5rem' }}>
-            Your donations help keep ECHO 100% free and sustainable for everyone. Scan the secure QR code below to contribute directly to our mission.
+
+          <p style={{ color: 'var(--echo-text-muted)', marginBottom: '2.25rem', lineHeight: '1.65', fontSize: '1rem', maxWidth: '520px', margin: '0 auto 2.25rem' }}>
+            Every contribution no matter the size helps keep AI support, verified clinical consultations, and community wellness tools 100% free for those who need them most.
           </p>
-          
+
           <div style={{
             background: 'white',
             padding: '1.25rem',
@@ -401,20 +494,20 @@ export default function CharityPage() {
             transition: 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
             cursor: 'pointer'
           }}
-          onMouseOver={e => e.currentTarget.style.transform = 'scale(1.06) rotate(1.5deg)'}
-          onMouseOut={e => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
+            onMouseOver={e => e.currentTarget.style.transform = 'scale(1.06) rotate(1.5deg)'}
+            onMouseOut={e => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src="/qr.jpg" 
-              alt="Donation QR Code" 
-              style={{ width: '220px', height: '220px', borderRadius: '12px', display: 'block' }} 
+            <img
+              src="/qr.jpg"
+              alt="Donation QR Code"
+              style={{ width: '220px', height: '220px', borderRadius: '12px', display: 'block' }}
             />
           </div>
 
-          <div style={{ fontSize: '0.875rem', color: 'var(--echo-text-muted)', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}>
+          <div style={{ fontSize: '0.875rem', color: 'var(--echo-text-muted)', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
             <Zap size={14} style={{ color: currentTheme.primary }} />
-            <span>Secure & Direct Platform Support</span>
+            <span>Scan with any UPI / payment app • Direct Platform Sustainability</span>
           </div>
         </div>
       </main>

@@ -11,6 +11,7 @@ import { HandHeart, MessageSquare, ClipboardList, User, LogOut, Sparkles, Star, 
 import { formatName } from '@/lib/utils';
 import { DASH_THEMES, type DashTheme } from '@/moodthemes';
 import TaskAssignmentSection from '@/components/TaskAssignmentSection';
+import DailySerenityWidget from '@/components/DailySerenityWidget';
 
 type Tab = 'overview' | 'chats' | 'tasks' | 'profile';
 
@@ -286,13 +287,13 @@ export default function VolunteerDashboard() {
               <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '200px', height: '200px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.12, filter: 'blur(35px)', pointerEvents: 'none' }} />
               <div style={{ position: 'relative', zIndex: 2 }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.875rem', borderRadius: '999px', background: 'var(--echo-surface-2)', color: 'var(--echo-primary)', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-                  <Sparkles size={13} /><span>Your Volunteer Dashboard</span>
+                  <Sparkles size={13} /><span>Compassionate Listener Hub</span>
                 </div>
-                <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.5rem' }}>
-                  Welcome back, <span style={{ color: currentTheme.primary }}>{(dbUser?.name as string)?.split(' ')[0] || 'Friend'}</span> 🤝
+                <h1 style={{ fontSize: 'clamp(1.65rem, 3.5vw, 2.5rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.75rem' }}>
+                  Welcome back, <span style={{ color: currentTheme.primary }}>{(dbUser?.name as string)?.split(' ')[0] || 'Friend'}</span> 💛
                 </h1>
-                <p style={{ color: 'var(--echo-text-muted)', fontSize: '1rem', marginBottom: '2rem', margin: '0 auto 2rem', maxWidth: '600px' }}>
-                  You are making a difference in people's lives every day.
+                <p style={{ color: 'var(--echo-text-muted)', fontSize: '1.05rem', lineHeight: '1.7', margin: '0 auto 2rem', maxWidth: '640px' }}>
+                  Your willingness to listen without judgment creates a lifeline in someone&apos;s darkest hour. Thank you for showing up with warmth, patience, and heart every single day.
                 </p>
                 <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                   {[
@@ -310,6 +311,83 @@ export default function VolunteerDashboard() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Volunteer Mindful Pause & Daily Reflection */}
+            <DailySerenityWidget
+              role="volunteer"
+              primaryColor={currentTheme.primary}
+              secondaryColor={currentTheme.secondary}
+              glowColor={currentTheme.glow}
+            />
+
+            {/* Volunteer Quick Action Cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem' }}>
+              {[
+                { targetTab: 'chats' as Tab, emoji: '💬', title: 'Support Chats', desc: `${activeChats} active conversation${activeChats !== 1 ? 's' : ''} waiting with care`, color: '#a78bfa' },
+                { targetTab: 'tasks' as Tab, emoji: '📋', title: 'Assign Care Tasks', desc: 'Select a user & assign mindful daily activities', color: '#22c55e' },
+              ].map((item) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => setTab(item.targetTab)}
+                  className="glass echo-card"
+                  style={{
+                    padding: '1.5rem',
+                    borderRadius: '22px',
+                    border: `1px solid ${item.color}30`,
+                    background: 'var(--echo-surface)',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.55rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                    <div style={{
+                      width: '44px', height: '44px', borderRadius: '13px',
+                      background: `${item.color}18`, border: `1px solid ${item.color}35`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.35rem',
+                    }}>
+                      {item.emoji}
+                    </div>
+                    <span style={{ fontSize: '0.75rem', fontWeight: '700', color: item.color }}>Open →</span>
+                  </div>
+                  <div style={{ fontWeight: '800', fontSize: '1rem', color: 'var(--echo-text)' }}>{item.title}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--echo-text-muted)', lineHeight: '1.45' }}>{item.desc}</div>
+                </button>
+              ))}
+              <Link href="/leaderboard" style={{ textDecoration: 'none' }}>
+                <div
+                  className="glass echo-card"
+                  style={{
+                    padding: '1.5rem',
+                    borderRadius: '22px',
+                    border: '1px solid rgba(251,191,36,0.3)',
+                    background: 'var(--echo-surface)',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.55rem',
+                    height: '100%',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                    <div style={{
+                      width: '44px', height: '44px', borderRadius: '13px',
+                      background: 'rgba(251,191,36,0.15)', border: '1px solid rgba(251,191,36,0.35)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.35rem',
+                    }}>
+                      🏆
+                    </div>
+                    <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#fbbf24' }}>View →</span>
+                  </div>
+                  <div style={{ fontWeight: '800', fontSize: '1rem', color: 'var(--echo-text)' }}>Community Leaderboard</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--echo-text-muted)', lineHeight: '1.45' }}>See top-rated peer listeners &amp; impact scores</div>
+                </div>
+              </Link>
             </div>
           </div>
         )}
