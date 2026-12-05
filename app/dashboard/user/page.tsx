@@ -31,7 +31,7 @@ export default function UserDashboard() {
   const { user: clerkUser } = useUser();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('overview');
-  const [dashTheme, setDashTheme] = useState<DashTheme>('celestial');
+  const [dashTheme, setDashTheme] = useState<DashTheme>('sunset');
   const [dbUser, setDbUser] = useState<Record<string, unknown> | null>(null);
   const [tasks, setTasks] = useState<Record<string, unknown>[]>([]);
   const [prescriptions, setPrescriptions] = useState<Record<string, unknown>[]>([]);

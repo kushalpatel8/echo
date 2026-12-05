@@ -41,7 +41,7 @@ export default function VolunteersListPage() {
   const [savedVolunteerId, setSavedVolunteerId] = useState<string | null>(null);
   const [saveLoading, setSaveLoading] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('celestial');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('sunset');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
 

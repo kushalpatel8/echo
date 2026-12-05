@@ -24,7 +24,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
 export default function AdminDashboard() {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('applications');
-  const [dashTheme, setDashTheme] = useState<DashTheme>('celestial');
+  const [dashTheme, setDashTheme] = useState<DashTheme>('sunset');
   const [dbUser, setDbUser] = useState<any>(null);
   const [applications, setApplications] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);

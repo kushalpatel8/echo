@@ -7,7 +7,7 @@ import { Globe, Heart, ShieldCheck, Zap, Sparkles, FileText, Bot, Users, Lock, C
 import { ROOM_THEMES, type RoomTheme } from '@/moodthemes';
 
 export default function CharityPage() {
-  const [roomTheme, setRoomTheme] = useState<RoomTheme>('celestial');
+  const [roomTheme, setRoomTheme] = useState<RoomTheme>('sunset');
   const currentTheme = ROOM_THEMES[roomTheme];
 
   return (

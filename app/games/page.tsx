@@ -48,7 +48,7 @@ function AmbientSelector({ activeTheme, setActiveTheme }: { activeTheme: ThemeKe
 
 export default function GamesPage() {
   const [currentGame, setCurrentGame] = useState<GameID>(null);
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('celestial');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('sunset');
   const { isLoaded } = useUser();
 
   const currentTheme = THEMES[activeTheme];

@@ -26,7 +26,7 @@ export default function VolunteerDashboard() {
   const { user: clerkUser } = useUser();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('overview');
-  const [dashTheme, setDashTheme] = useState<DashTheme>('forest');
+  const [dashTheme, setDashTheme] = useState<DashTheme>('sunset');
   const [dbUser, setDbUser] = useState<Record<string, unknown> | null>(null);
   const [chats, setChats] = useState<Record<string, unknown>[]>([]);
   const [tasksCount, setTasksCount] = useState<number>(0);

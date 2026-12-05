@@ -53,7 +53,7 @@ export default function CameraMoodTrackerPage() {
   const [detectedMood, setDetectedMood] = useState<string | null>(null);
   const [detectedScore, setDetectedScore] = useState<number | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('celestial');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('sunset');
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const streamRef = useRef<MediaStream | null>(null);

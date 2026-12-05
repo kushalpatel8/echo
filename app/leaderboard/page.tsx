@@ -17,7 +17,7 @@ export default function LeaderboardPage() {
   const [loading, setLoading] = useState(true);
   const [doctors, setDoctors] = useState<LeaderboardUser[]>([]);
   const [volunteers, setVolunteers] = useState<LeaderboardUser[]>([]);
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('celestial');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('sunset');
   const [activeTab, setActiveTab] = useState<'doctors' | 'volunteers'>('doctors');
 
   const currentTheme = THEMES[activeTheme];

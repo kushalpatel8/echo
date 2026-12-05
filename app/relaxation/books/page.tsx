@@ -41,7 +41,7 @@ const ALL_BOOKS: BookItem[] = [
 const CATEGORIES = ["All", "🇮🇳 हिंदी साहित्य", "🧘 Spiritual Journeys", "🏛️ Ancient Wisdom", "🌿 Nature & Simplicity", "🧠 Modern Growth"];
 
 export default function RelaxationBooksPage() {
-  const [theme, setTheme] = useState<LibraryTheme>('celestial');
+  const [theme, setTheme] = useState<LibraryTheme>('sunset');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [bookmarks, setBookmarks] = useState<string[]>([]);

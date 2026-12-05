@@ -20,6 +20,8 @@ import {
   BookOpen, 
   Award, 
   FileText,
+  Pill,
+  Camera,
   Clock, 
   ShieldCheck,
   ChevronRight,
@@ -46,33 +48,38 @@ const ROLES_DATA: RoleDetail[] = [
     verificationIcon: <CheckCircle2 size={16} color="#22c55e" />,
     features: [
       {
-        title: '24/7 AI Companion',
-        desc: 'Instant, empathetic conversations, mindfulness grounding exercises, and mood journaling whenever you need.',
+        title: '24/7 AI Companion (Chat & Voice)',
+        desc: 'Choose between quiet text chat or hands-free live voice conversation with spoken AI replies, plus 4-4-6 breathing and daily sanctuary reflections.',
         icon: <Bot size={18} color="#22c55e" />
       },
       {
-        title: 'Peer Support Chat',
-        desc: 'Real-time text conversations with verified, trained volunteer listeners who care and listen without judgment.',
+        title: 'Digital Prescriptions & Chat PDFs',
+        desc: 'Receive doctor-issued, digitally signed medical prescriptions on official Echo letterhead directly in your consultation chat and dashboard.',
+        icon: <Pill size={18} color="#22c55e" />
+      },
+      {
+        title: 'Peer Support & Doctor Consultations',
+        desc: 'Connect in real time with trained volunteer listeners or verified medical doctors with live online presence status.',
         icon: <Users size={18} color="#22c55e" />
       },
       {
-        title: 'Professional Doctor Consultations',
-        desc: 'Browse expert psychologists & psychiatrists, request connections, and access WhatsApp consultations once approved.',
-        icon: <Phone size={18} color="#22c55e" />
+        title: 'Personalized Wellness Tasks',
+        desc: 'Follow structured daily self-care routines and recovery tasks assigned directly by your doctor or peer volunteer.',
+        icon: <CheckSquare size={18} color="#22c55e" />
       },
       {
-        title: 'Mood Tracker & Analytics',
-        desc: 'Log emotions, calculate daily wellness scores, and review detailed mood trend history over time.',
-        icon: <BarChart2 size={18} color="#22c55e" />
+        title: 'AI Face Scan & Mood Analytics',
+        desc: 'Scan facial expressions in-browser, log daily emotional check-ins, and review visual mood trend history over time.',
+        icon: <Camera size={18} color="#22c55e" />
       },
       {
-        title: 'Relaxation Sanctuary & Games',
-        desc: 'Breathe with guided exercises, play mindful mini-games, and explore our curated wellness library.',
+        title: 'Relaxation Sanctuary & AI Trainer',
+        desc: 'Unwind with guided breathing, mindful mini-games, spiritual audio discourses, and our AI Personal Exercise Trainer.',
         icon: <BookOpen size={18} color="#22c55e" />
       },
       {
-        title: 'Guaranteed Anonymity',
-        desc: 'Interact under an auto-generated pseudonym to keep your personal identity completely protected.',
+        title: 'Complete Email & Identity Privacy',
+        desc: 'Your email ID is strictly masked from doctors and volunteers, keeping your personal identity protected at every step.',
         icon: <Lock size={18} color="#22c55e" />
       }
     ],
@@ -98,6 +105,16 @@ const ROLES_DATA: RoleDetail[] = [
     verificationIcon: <ShieldCheck size={16} color="#06b6d4" />,
     features: [
       {
+        title: 'Echo Letterhead Digital Prescriptions',
+        desc: 'Select a patient, write medications & clinical advice on official Echo letterhead, digitally sign, and deliver PDFs directly into patient chat.',
+        icon: <Pill size={18} color="#06b6d4" />
+      },
+      {
+        title: 'Targeted Patient Task Assignment',
+        desc: 'Select specific patients and assign structured daily self-care tasks & recovery plans without exposing patient email IDs.',
+        icon: <CheckSquare size={18} color="#06b6d4" />
+      },
+      {
         title: 'Patient Connection Requests',
         desc: 'Review incoming patient requests, view summaries, and accept or decline based on your clinical capacity.',
         icon: <FileText size={18} color="#06b6d4" />
@@ -109,12 +126,12 @@ const ROLES_DATA: RoleDetail[] = [
       },
       {
         title: 'Direct Patient Consultation Chat',
-        desc: 'Secure, real-time messaging console to provide timely clinical guidance and consultations.',
+        desc: 'Secure, real-time messaging console with prescription history & live presence to provide timely clinical guidance.',
         icon: <Users size={18} color="#06b6d4" />
       },
       {
         title: 'Verified Professional Profile',
-        desc: 'Showcase your specialization, medical degrees, years of experience, and clinic affiliations to building trust.',
+        desc: 'Showcase your specialization, medical degrees, license registration, and experience to build patient trust.',
         icon: <Award size={18} color="#06b6d4" />
       }
     ],
@@ -141,22 +158,22 @@ const ROLES_DATA: RoleDetail[] = [
     features: [
       {
         title: '1-on-1 Peer Support Chat',
-        desc: 'Connect live with users seeking a warm, compassionate, non-judgmental human presence.',
+        desc: 'Connect live with users via real-time online presence, offering a warm, compassionate, non-judgmental human presence.',
         icon: <Heart size={18} color="#a78bfa" />
       },
       {
-        title: 'Wellness Task Assignment',
-        desc: 'Assign personalized daily self-care tasks and mindful micro-habits to guide users on their recovery journey.',
+        title: 'Privacy-Safe Task Assignment',
+        desc: 'Select users from your chats or directory (with email IDs masked for privacy) and assign personalized daily self-care tasks.',
         icon: <CheckSquare size={18} color="#a78bfa" />
       },
       {
         title: 'Community Karma & Leaderboard',
-        desc: 'Earn karma points for every meaningful interaction and climb the ECHO helper leaderboard.',
+        desc: 'Earn karma points and ratings for meaningful interactions and climb the ECHO helper leaderboard.',
         icon: <Award size={18} color="#a78bfa" />
       },
       {
-        title: 'Safety Guidelines & Crisis Prompts',
-        desc: 'Access standard crisis escalation guidelines to keep conversations safe and constructive.',
+        title: 'AI Safety Guardrails & Crisis Prompts',
+        desc: 'Real-time 3-strike AI moderation and crisis escalation guidelines keep every support conversation safe and constructive.',
         icon: <Shield size={18} color="#a78bfa" />
       }
     ],
@@ -187,8 +204,8 @@ const ROLES_DATA: RoleDetail[] = [
         icon: <ShieldCheck size={18} color="#fbbf24" />
       },
       {
-        title: 'User & Role Governance',
-        desc: 'Oversee user accounts, role updates, content reports, user appeals, and account safety actions.',
+        title: 'User, Media & Appeal Governance',
+        desc: 'Oversee user accounts, role updates, community media moderation, 3-strike ban appeals, and account safety actions.',
         icon: <Users size={18} color="#fbbf24" />
       },
       {

@@ -37,7 +37,7 @@ const QUOTES: QuoteItem[] = [
 
 export default function RelaxationPage() {
   const [activeTab, setActiveTab] = useState<TabType>('breathing');
-  const [roomTheme, setRoomTheme] = useState<RoomTheme>('celestial');
+  const [roomTheme, setRoomTheme] = useState<RoomTheme>('sunset');
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [fade, setFade] = useState(true);

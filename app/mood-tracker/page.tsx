@@ -65,7 +65,7 @@ export default function MoodTrackerPage() {
   const [result, setResult] = useState<{ mood: string; score: number } | null>(null);
   const [loading, setLoading] = useState(false);
   const [showFaceDetector, setShowFaceDetector] = useState(false);
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('celestial');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('sunset');
 
   const currentTheme = THEMES[activeTheme];
   const currentQ = MOOD_QUESTIONS[step - 1];

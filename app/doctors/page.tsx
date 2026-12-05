@@ -42,7 +42,7 @@ export default function DoctorsListPage() {
   const [saveLoading, setSaveLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
-  const [activeTheme, setActiveTheme] = useState<ThemeKey>('celestial');
+  const [activeTheme, setActiveTheme] = useState<ThemeKey>('sunset');
 
   const currentTheme = THEMES[activeTheme];
 

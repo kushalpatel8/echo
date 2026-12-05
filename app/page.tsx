@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import MouseGlow from '@/components/MouseGlow';
+import HomeVoiceSection from '@/components/HomeVoiceSection';
 import { useUser } from '@clerk/nextjs';
 import { useState, useEffect } from 'react';
 import {
@@ -33,11 +34,11 @@ interface FeatureItem {
 const FEATURES: FeatureItem[] = [
   {
     icon: <Bot size={28} style={{ color: 'var(--echo-primary-light)' }} />,
-    badge: 'Gemini AI',
-    title: '24/7 AI Companion',
+    badge: 'Chat & Voice AI',
+    title: '24/7 AI Companion (Chat & Voice)',
     description:
-      'Connect with Echo, your compassionate AI friend trained in mindful communication. Access instant, private, and non-judgmental grounding whenever you need support, day or night.',
-    highlights: 'Always Available • Empathetic Listening • Immediate Grounding',
+      'Choose between quiet text chat or a natural, hands-free live voice conversation with Echo. Speak aloud with the interactive voice orb or message at your own pace anytime.',
+    highlights: 'Text Chat Mode • Live Voice Orb • Spoken AI Replies',
   },
   {
     icon: <FileText size={28} style={{ color: 'var(--echo-primary-light)' }} />,
@@ -98,10 +99,10 @@ const FEATURES: FeatureItem[] = [
   {
     icon: <Palette size={28} style={{ color: 'var(--echo-primary-light)' }} />,
     badge: 'Personalization',
-    title: '5 Dynamic Sanctuary Themes',
+    title: 'Dynamic Sanctuary & Sunset Themes',
     description:
-      'Tailor your healing environment to match your emotional state with Celestial Twilight, Deep Forest Sanctuary, Amber Serenity, Deep Ocean Calm, and Northern Lights.',
-    highlights: '5 Mood Themes • Light & Dark Modes • Ambient Glass UI',
+      'Start in warm Amber Sunset or switch between Celestial Twilight, Deep Forest, Deep Ocean, and Northern Lights—paired with an interactive 4-4-6 breathing orb and daily reflections.',
+    highlights: 'Sunset Default • 5 Mood Themes • Interactive Breathing Orb',
   },
 ];
 
@@ -237,6 +238,9 @@ export default function HomePage() {
         </div>
 
       </section>
+
+      {/* Live Voice Interaction Section (Above Features) */}
+      <HomeVoiceSection />
 
       {/* Detailed Features Section */}
       <section id="features" style={{ padding: '4rem 1.5rem 8rem', background: 'var(--echo-bg)', position: 'relative' }}>

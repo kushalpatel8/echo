@@ -18,7 +18,7 @@ export default function CommunityPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
-  const [roomTheme, setRoomTheme] = useState<RoomTheme>('celestial');
+  const [roomTheme, setRoomTheme] = useState<RoomTheme>('sunset');
   const [userRole, setUserRole] = useState<string>('user');
   const fileInputRef = useRef<HTMLInputElement>(null);
 

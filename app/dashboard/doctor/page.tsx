@@ -29,7 +29,7 @@ export default function DoctorDashboard() {
   const { user: clerkUser } = useUser();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('overview');
-  const [dashTheme, setDashTheme] = useState<DashTheme>('celestial');
+  const [dashTheme, setDashTheme] = useState<DashTheme>('sunset');
   const [dbUser, setDbUser] = useState<Record<string, unknown> | null>(null);
   const [chats, setChats] = useState<Record<string, unknown>[]>([]);
   const [requests, setRequests] = useState<Record<string, unknown>[]>([]);
