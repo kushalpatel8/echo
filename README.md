@@ -65,10 +65,20 @@ ECHO is a modern, open-access mental health sanctuary engineered to provide a co
 - **Mode Selection Hub (`/companion`)**: Users can choose between two dedicated interaction experiences:
   - **💬 Chat Mode (`/companion/chat`)**: Quiet, distraction-free messaging space with formatted AI replies, starter prompts, optional microphone dictation, and read-aloud audio controls.
   - **🎙️ Live Voice Mode (`/companion/voice`)**: Immersive hands-free voice conversation featuring an animated glowing voice orb, real-time speech-to-text transcription, automatic spoken AI responses, **Hands-Free Auto-Listen** toggle, and collapsible session transcripts.
-- **Home Page Live Voice Interaction**: Interactive voice orb directly on the landing page above the Features section so visitors can talk to Echo immediately.
 - **AI Exercise Trainer**: Tailored workouts, stretching routines, and mindfulness sessions generated via Groq (Llama 3.3).
 - **AI Facial Mood Scanner**: In-browser facial emotion detection (Happy, Sad, Depressed, Tired) using `@vladmandic/face-api` via webcam or photo uploads.
 - **Spiritual Library & Sensory Games**: Osho discourses, Forest Walk, Cloud Watcher, and Mantra Meditation.
+
+### 🎙️ Voice Interaction & Spoken AI Experience
+ECHO provides zero-cost, browser-native voice interaction across the platform using the Web Speech API (`hooks/useVoice.ts` & `components/VoiceControls.tsx`):
+- **Home Page Live Voice Orb (`components/HomeVoiceSection.tsx`)**: Positioned directly above the Features section on the landing page, allowing visitors and signed-in users to tap the glowing orb, speak aloud, and hear Echo respond immediately.
+- **Hands-Free Voice Sanctuary (`/companion/voice`)**:
+  - **Interactive State Orb**: Visually transitions between *Tap to Talk*, *Listening* (live interim transcript), *Thinking*, and *Speaking* with animated pulse rings.
+  - **Hands-Free Auto-Listen**: Automatically resumes microphone listening once Echo finishes speaking, enabling continuous natural conversation without repeated taps.
+  - **Session Controls**: Interrupt/stop playback anytime, toggle live conversation transcripts, or reset the voice session.
+- **Voice Dictation & Read-Aloud in Chats**:
+  - **Speech-to-Text (`VoiceInputButton`)**: Dictate messages hands-free in both `/companion/chat` and peer/doctor consultation chats (`/chat/[id]`).
+  - **Text-to-Speech (`VoiceMessageButton` & `VoiceHeaderControls`)**: Listen to individual AI or chat messages, toggle `Auto-Speak`, and customize preferred voice, speaking rate, and pitch (persisted in `localStorage`).
 
 ### 🌅 Interactive Dashboards & Sunset Sanctuary Themes
 - **Interactive Sanctuary Widget (`DailySerenityWidget`)**: Embedded in User, Doctor, and Volunteer dashboards with a live **4-4-6 Mindful Breathing Orb** (`Inhale 4s → Hold 4s → Exhale 6s`) and rotating role-tailored **Daily Sanctuary Reflections**.
@@ -224,6 +234,8 @@ echo/
 │   ├── BanAppealBanner.tsx     # Account suspension & appeal modal
 │   ├── ThemeToggle.tsx         # Dark/light & aesthetic theme switcher
 │   └── mood/                   # AI facial emotion detector
+├── hooks/                      # Custom React Hooks
+│   └── useVoice.ts             # Web Speech API (STT/TTS) state & preferences hook
 ├── lib/                        # Core Utilities & Services
 │   ├── prescriptionPdf.ts      # A4 PDF letterhead generator on Echo branding (jsPDF)
 │   ├── blob.ts                 # Vercel Blob upload, delete & streaming helpers
