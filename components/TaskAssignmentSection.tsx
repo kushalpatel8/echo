@@ -14,14 +14,7 @@ import {
   AlertCircle,
   ClipboardList
 } from 'lucide-react';
-import type { AssigneeCandidate } from '@/types';
-
-interface TaskAssignmentSectionProps {
-  currentThemePrimary: string;
-  role: 'volunteer' | 'doctor';
-  preselectedUserId?: string;
-  onTasksUpdated?: (newCount: number) => void;
-}
+import type { AssigneeCandidate, TaskAssignmentSectionProps } from '@/types';
 
 const TEMPLATES = [
   {

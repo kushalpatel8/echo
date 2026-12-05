@@ -6,11 +6,12 @@ import { useUser } from '@clerk/nextjs';
 import BackButton from '@/components/BackButton';
 import { useVoice } from '@/hooks/useVoice';
 import { VoiceHeaderControls } from '@/components/VoiceControls';
+import VoicePreviewPicker from '@/components/VoicePreviewPicker';
 import { Mic, MicOff, MessageSquare, Volume2, Square, Sparkles, RefreshCw } from 'lucide-react';
 import type { CompanionMessage as Message } from '@/types';
 
 export default function AICompanionVoicePage() {
-  const { user } = useUser();
+  const { user, isLoaded } = useUser();
   const [userName, setUserName] = useState<string>(user?.username || 'friend');
   const [messages, setMessages] = useState<Message[]>([]);
   const [liveTranscript, setLiveTranscript] = useState('');
@@ -449,6 +450,22 @@ export default function AICompanionVoicePage() {
               </button>
             )}
           </div>
+
+          {/* Signed-in Voice Selector & Live Preview */}
+          {isLoaded && user && (
+            <div style={{ width: '100%', maxWidth: '480px' }}>
+              <VoicePreviewPicker
+                voices={voices}
+                selectedVoiceURI={settings.selectedVoiceURI}
+                onSelectVoice={(uri) => updateSettings({ selectedVoiceURI: uri })}
+                speakingId={speakingId}
+                speak={speak}
+                stopSpeaking={stopSpeaking}
+                hasSynthesisSupport={hasSynthesisSupport}
+                previewId="companion-voice-preview"
+              />
+            </div>
+          )}
         </div>
 
         {/* Conversation Transcript Box */}

@@ -2,13 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Wind, Sparkles, RefreshCw, Play, Pause } from 'lucide-react';
-
-interface DailySerenityWidgetProps {
-  role: 'user' | 'doctor' | 'volunteer';
-  primaryColor: string;
-  secondaryColor: string;
-  glowColor: string;
-}
+import type { DailySerenityWidgetProps } from '@/types';
 
 const AFFIRMATIONS: Record<'user' | 'doctor' | 'volunteer', string[]> = {
   user: [

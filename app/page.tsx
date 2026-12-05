@@ -22,14 +22,7 @@ import {
   ClipboardList,
   Palette,
 } from 'lucide-react';
-
-interface FeatureItem {
-  icon: React.ReactNode;
-  badge: string;
-  title: string;
-  description: string;
-  highlights: string;
-}
+import type { FeatureItem } from '@/types';
 
 const FEATURES: FeatureItem[] = [
   {

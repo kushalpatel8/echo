@@ -8,6 +8,8 @@ const isPublicRoute = createRouteMatcher([
   '/api/webhooks(.*)',
   '/charity(.*)',
   '/community(.*)',
+  '/companion(.*)',
+  '/api/ai-companion(.*)',
   '/api/posts(.*)',
   '/roles-overview(.*)',
   '/role-selection(.*)',

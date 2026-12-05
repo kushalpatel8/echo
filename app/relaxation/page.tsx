@@ -4,6 +4,7 @@ import Link from 'next/link';
 import BackButton from '@/components/BackButton';
 import { GuidedBreathing } from '@/components/GuidedBreathing';
 import { RelaxationSoundscapes } from '@/components/RelaxationSoundscapes';
+import MindfulResetTools from '@/components/MindfulResetTools';
 import { VoiceMessageButton } from '@/components/VoiceControls';
 import { useVoice } from '@/hooks/useVoice';
 import { Sparkles, Wind, BookOpen, Copy, Check, ArrowRight, Dumbbell } from 'lucide-react';
@@ -289,24 +290,63 @@ export default function RelaxationPage() {
       {/* Main Container */}
       <main className="page-container" style={{ position: 'relative', zIndex: 1, paddingBottom: '5rem' }}>
         {/* Hero Welcome Banner */}
-        <div className="glass hide-mobile" style={{
-          padding: '2.5rem', borderRadius: '28px',
+        <div className="glass" style={{
+          padding: 'clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem)', borderRadius: '28px',
           border: '1px solid var(--echo-border)', background: 'var(--echo-surface)',
           boxShadow: `0 25px 60px rgba(0,0,0,0.12), 0 0 40px ${currentTheme.glow}`,
-          marginBottom: '3rem', position: 'relative', overflow: 'hidden',
+          marginBottom: '2.5rem', position: 'relative', overflow: 'hidden',
           textAlign: 'center'
         }}>
-          <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '220px', height: '220px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.12, filter: 'blur(35px)', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: `linear-gradient(90deg, ${currentTheme.primary}, ${currentTheme.secondary})` }} />
+          <div style={{ position: 'absolute', top: '-40px', right: '-40px', width: '240px', height: '240px', background: `radial-gradient(circle, ${currentTheme.primary} 0%, transparent 70%)`, opacity: 0.14, filter: 'blur(35px)', pointerEvents: 'none' }} />
           <div style={{ position: 'relative', zIndex: 2 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.875rem', borderRadius: '999px', background: 'var(--echo-surface-2)', color: 'var(--echo-primary)', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-              <Wind size={14} /><span>Mindful Space</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.9rem', borderRadius: '999px', background: 'var(--echo-surface-2)', color: currentTheme.primary, fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem', border: `1px solid ${currentTheme.primary}30` }}>
+              <Wind size={14} /><span>Your Quiet Oasis</span>
             </div>
-            <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.5rem' }}>
-              Mindful Sanctuary
+            <h1 style={{ fontSize: 'clamp(1.75rem, 4.5vw, 2.75rem)', fontWeight: '900', letterSpacing: '-0.03em', color: 'var(--echo-text)', marginBottom: '0.65rem' }}>
+              Mindful <span style={{
+                background: `linear-gradient(135deg, ${currentTheme.primary}, ${currentTheme.secondary})`,
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                color: 'transparent',
+              }}>Sanctuary</span>
             </h1>
-            <p style={{ color: 'var(--echo-text-muted)', fontSize: '1.0625rem', lineHeight: '1.6', margin: '0 auto', maxWidth: '600px' }}>
-              Soothe your mind, practice mindful breathing, and immerse yourself in peaceful soundscapes.
+            <p style={{ color: 'var(--echo-text-muted)', fontSize: 'clamp(0.95rem, 2.5vw, 1.075rem)', lineHeight: '1.65', margin: '0 auto 1.75rem', maxWidth: '640px' }}>
+              Slow down, release the weight of the day, and restore your calm with guided breathing, soothing soundscapes, sensory grounding, and uplifting wisdom.
             </p>
+
+            {/* Quick Intention Pills */}
+            <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+              {[
+                { label: '🌬️ Release Anxiety', target: 'breathing' as TabType },
+                { label: '✨ Uplift Spirit', target: 'affirmations' as TabType },
+                { label: '📚 Peaceful Reading', target: 'library' as TabType },
+                { label: '💪 Gentle Movement', target: 'trainer' as TabType },
+              ].map((intent) => {
+                const isCurrent = activeTab === intent.target;
+                return (
+                  <button
+                    key={intent.label}
+                    type="button"
+                    onClick={() => setActiveTab(intent.target)}
+                    style={{
+                      padding: '0.45rem 0.95rem',
+                      borderRadius: '999px',
+                      border: `1px solid ${isCurrent ? currentTheme.primary : 'var(--echo-border)'}`,
+                      background: isCurrent ? `${currentTheme.primary}20` : 'var(--echo-surface-2)',
+                      color: isCurrent ? currentTheme.primary : 'var(--echo-text-muted)',
+                      fontSize: '0.8rem',
+                      fontWeight: '700',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {intent.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -399,6 +439,11 @@ export default function RelaxationPage() {
         {activeTab === 'breathing' && (
           <div className="animate-fade-in-up">
             <GuidedBreathing />
+            <MindfulResetTools
+              primaryColor={currentTheme.primary}
+              secondaryColor={currentTheme.secondary}
+              glowColor={currentTheme.glow}
+            />
             <RelaxationSoundscapes />
           </div>
         )}

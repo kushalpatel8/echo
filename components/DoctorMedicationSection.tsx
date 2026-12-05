@@ -21,17 +21,8 @@ import {
   ExternalLink,
   ShieldCheck,
 } from 'lucide-react';
-import type { AssigneeCandidate, PrescriptionMedicine } from '@/types';
+import type { AssigneeCandidate, PrescriptionMedicine, DoctorMedicationSectionProps } from '@/types';
 import { generatePrescriptionPdf } from '@/lib/prescriptionPdf';
-
-interface DoctorMedicationSectionProps {
-  doctorName: string;
-  doctorDegree?: string;
-  doctorLicense?: string;
-  currentThemePrimary: string;
-  preselectedPatientId?: string;
-  onPrescriptionSent?: (count: number) => void;
-}
 
 const PRESET_REGIMENS = [
   {

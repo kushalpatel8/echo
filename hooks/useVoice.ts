@@ -96,7 +96,7 @@ export function useVoice() {
   }, []);
 
   // Speak text
-  const speak = useCallback((text: string, id?: string | number) => {
+  const speak = useCallback((text: string, id?: string | number, overrideVoiceURI?: string) => {
     if (!hasSynthesisSupport || typeof window === 'undefined') return;
 
     // Clean up markdown syntax or emojis for smoother reading
@@ -114,8 +114,9 @@ export function useVoice() {
     utterance.rate = settings.rate;
     utterance.pitch = settings.pitch;
 
-    if (settings.selectedVoiceURI) {
-      const voiceObj = voices.find(v => v.voiceURI === settings.selectedVoiceURI);
+    const targetVoiceURI = overrideVoiceURI || settings.selectedVoiceURI;
+    if (targetVoiceURI) {
+      const voiceObj = voices.find(v => v.voiceURI === targetVoiceURI);
       if (voiceObj) {
         utterance.voice = voiceObj;
       }

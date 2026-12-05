@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
 import OpenAI from 'openai';
 
 // Initialize AI client using OpenAI-compatible SDK (supports OpenRouter and Groq)
@@ -16,11 +15,6 @@ const getAiClient = () => {
 };
 
 export async function POST(req: NextRequest) {
-  const { userId } = await auth();
-  if (!userId) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-
   try {
     const { messages } = await req.json();
 

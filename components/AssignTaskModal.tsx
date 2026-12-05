@@ -2,15 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, CheckCircle2, AlertCircle, Sparkles, ClipboardList } from 'lucide-react';
-
-interface AssignTaskModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  targetUserId: string;
-  targetUserName: string;
-  currentThemePrimary?: string;
-  onSuccess?: () => void;
-}
+import type { AssignTaskModalProps } from '@/types';
 
 const TEMPLATES = [
   {

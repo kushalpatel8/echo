@@ -556,4 +556,77 @@ export interface AmbientSelectorProps {
   themes?: Record<MoodThemeKey, MoodTheme>;
 }
 
+// ==========================================
+// UI Component & Feature Interfaces
+// ==========================================
+
+export interface FeatureItem {
+  icon: React.ReactNode;
+  badge: string;
+  title: string;
+  description: string;
+  highlights: string;
+}
+
+export interface AssignTaskModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  targetUserId: string;
+  targetUserName: string;
+  currentThemePrimary?: string;
+  onSuccess?: () => void;
+}
+
+export interface DailySerenityWidgetProps {
+  role: 'user' | 'doctor' | 'volunteer';
+  primaryColor: string;
+  secondaryColor: string;
+  glowColor: string;
+}
+
+export interface DoctorMedicationSectionProps {
+  doctorName: string;
+  doctorDegree?: string;
+  doctorLicense?: string;
+  currentThemePrimary: string;
+  preselectedPatientId?: string;
+  onPrescriptionSent?: (count: number) => void;
+}
+
+export interface MindfulResetToolsProps {
+  primaryColor: string;
+  secondaryColor: string;
+  glowColor: string;
+}
+
+export interface TaskAssignmentSectionProps {
+  currentThemePrimary: string;
+  role: 'volunteer' | 'doctor';
+  preselectedUserId?: string;
+  onTasksUpdated?: (newCount: number) => void;
+}
+
+export interface VoicePreviewPickerProps {
+  voices: SpeechSynthesisVoice[];
+  selectedVoiceURI: string;
+  onSelectVoice: (voiceURI: string) => void;
+  speakingId: string | number | null;
+  speak: (text: string, id?: string | number, overrideVoiceURI?: string) => void;
+  stopSpeaking: () => void;
+  hasSynthesisSupport: boolean;
+  previewId?: string;
+}
+
+export interface GeneratePdfOptions {
+  doctorName: string;
+  doctorDegree?: string;
+  doctorLicense?: string;
+  patientName: string;
+  medicines: PrescriptionMedicine[];
+  notes?: string;
+  date?: string;
+  refNumber?: string;
+}
+
+
 

@@ -1,16 +1,5 @@
 import { jsPDF } from 'jspdf';
-import type { PrescriptionMedicine } from '@/types';
-
-export interface GeneratePdfOptions {
-  doctorName: string;
-  doctorDegree?: string;
-  doctorLicense?: string;
-  patientName: string;
-  medicines: PrescriptionMedicine[];
-  notes?: string;
-  date?: string;
-  refNumber?: string;
-}
+import type { GeneratePdfOptions } from '@/types';
 
 export function generatePrescriptionPdf({
   doctorName,

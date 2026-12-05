@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
 import { useVoice } from '@/hooks/useVoice';
 import { Mic, Volume2, Square, Sparkles } from 'lucide-react';
 import type { CompanionMessage } from '@/types';
 
 export default function HomeVoiceSection() {
-  const { user } = useUser();
+  const { user, isLoaded } = useUser();
   const [liveTranscript, setLiveTranscript] = useState('');
   const [replyText, setReplyText] = useState('');
   const [thinking, setThinking] = useState(false);
@@ -39,18 +40,6 @@ export default function HomeVoiceSection() {
 
     setLiveTranscript(clean);
 
-    // If user is not signed in, provide a warm spoken preview and invite sign-in
-    if (!user) {
-      const guestReply =
-        "I hear you. Whenever you're ready for a full private voice conversation, sign in or create your free Echo sanctuary account and I'll be right here listening.";
-      setReplyText(guestReply);
-      if (hasSynthesisSupport) {
-        manualStopRef.current = false;
-        speak(guestReply, 'home-guest-voice');
-      }
-      return;
-    }
-
     const userMsg: CompanionMessage = { role: 'user', content: clean };
     const nextHistory = [...historyRef.current, userMsg];
     setHistory(nextHistory);
@@ -74,7 +63,7 @@ export default function HomeVoiceSection() {
         speak(aiReply, `home-voice-${nextHistory.length}`);
       }
     } catch {
-      const fallback = "I'm here with you. Open the full Voice Sanctuary to continue our conversation.";
+      const fallback = "I'm here with you. Please try speaking again in a moment.";
       setReplyText(fallback);
       setThinking(false);
       if (hasSynthesisSupport) {
@@ -82,7 +71,7 @@ export default function HomeVoiceSection() {
         speak(fallback, 'home-voice-fallback');
       }
     }
-  }, [user, hasSynthesisSupport, speak]);
+  }, [hasSynthesisSupport, speak]);
 
   useEffect(() => {
     if (wasListeningRef.current && !isListening) {
@@ -219,6 +208,42 @@ export default function HomeVoiceSection() {
             border: '1px solid var(--echo-border)',
           }}
         >
+          <div
+            style={{
+              fontSize: '0.8rem',
+              lineHeight: 1.45,
+              textAlign: 'center',
+              color: 'var(--echo-text-muted)',
+              background: 'var(--echo-surface)',
+              border: '1px solid var(--echo-border)',
+              borderRadius: '12px',
+              padding: '0.55rem 0.9rem',
+              width: '100%',
+              maxWidth: '400px',
+            }}
+          >
+            {isLoaded && user ? (
+              <span>
+                Want to customize &amp; preview different voices?{' '}
+                <Link href="/companion/voice" style={{ color: 'var(--echo-primary-light)', fontWeight: '700', textDecoration: 'underline' }}>
+                  Open Voice Mode
+                </Link>
+              </span>
+            ) : (
+              <span>
+                If you want to interact with different voices, please{' '}
+                <Link href="/sign-in" style={{ color: 'var(--echo-primary-light)', fontWeight: '700', textDecoration: 'underline' }}>
+                  sign in
+                </Link>{' '}
+                or{' '}
+                <Link href="/sign-up" style={{ color: 'var(--echo-primary-light)', fontWeight: '700', textDecoration: 'underline' }}>
+                  create an account
+                </Link>
+                .
+              </span>
+            )}
+          </div>
+
           <div style={{ position: 'relative', width: '164px', height: '164px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {(isListening || isSpeaking) && (
               <>
