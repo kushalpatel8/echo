@@ -88,19 +88,25 @@ ECHO is a modern, open-access mental health sanctuary engineered to provide a co
 
 ```mermaid
 flowchart TB
-  subgraph Client["Client Layer (Next.js App Router + Browser APIs)"]
-    UI["Role Dashboards & Home Voice Orb"]
-    Comp["AI Companion (/companion/chat & /companion/voice)"]
+  subgraph Roles["User Roles & Dedicated Portals"]
+    UserRole["User / Patient (/dashboard/user, AI Companion Chat & Voice, Mood Scan, View Rx PDFs)"]
+    DoctorRole["Doctor (/dashboard/doctor, Echo Letterhead Rx PDF, Patient Chats, Care Tasks)"]
+    VolunteerRole["Volunteer (/dashboard/volunteer, Peer Support Chat, Care Tasks, Leaderboard)"]
+    AdminRole["Admin (/dashboard/admin, Doctor/Volunteer Approvals, Ban Appeals, Governance)"]
+  end
+
+  subgraph Client["Client Engines & Browser APIs"]
     PdfGen["Echo Letterhead PDF Generator (jsPDF)"]
     BrowserAI["Web Speech API (STT/TTS) & Face-API Mood Scan"]
   end
 
   subgraph AuthAPI["Auth & API Gateway (Next.js Route Handlers)"]
-    Clerk["Clerk Authentication & Role Guard"]
+    Clerk["Clerk Authentication & Role-Based Access Guard"]
     ChatAPI["/api/chat & /api/connections"]
     RxAPI["/api/prescriptions & /api/prescriptions/view"]
     TaskAPI["/api/tasks & /api/tasks/candidates (Email Masked)"]
     AiAPI["/api/ai-companion & /api/exercise-trainer"]
+    AdminAPI["/api/admin (Approvals, Appeals & Reports)"]
     MediaAPI["/api/posts & /api/blob (HTTP 206 Streaming)"]
   end
 
@@ -115,18 +121,22 @@ flowchart TB
     Blob["Vercel Blob (Photos, Videos & PDF Backups)"]
   end
 
-  UI --> Clerk
-  Comp --> BrowserAI
-  Comp --> AiAPI
+  UserRole --> Clerk
+  DoctorRole --> Clerk
+  VolunteerRole --> Clerk
+  AdminRole --> Clerk
+
+  UserRole --> BrowserAI
+  DoctorRole --> PdfGen
+
+  BrowserAI --> AiAPI
   PdfGen --> RxAPI
-  UI --> ChatAPI
-  UI --> TaskAPI
-  UI --> MediaAPI
 
   Clerk --> ChatAPI
   Clerk --> RxAPI
   Clerk --> TaskAPI
   Clerk --> AiAPI
+  Clerk --> AdminAPI
   Clerk --> MediaAPI
 
   ChatAPI --> Mod
@@ -137,6 +147,7 @@ flowchart TB
   RxAPI --> Blob
   RxAPI --> Redis
   TaskAPI --> Mongo
+  AdminAPI --> Mongo
   MediaAPI --> Mongo
   MediaAPI --> Blob
   MediaAPI --> Redis
