@@ -61,19 +61,118 @@ ECHO is a modern, open-access mental health sanctuary engineered to provide a co
 - **WhatsApp Handshake**: Secure request-and-accept workflow connecting patients with licensed medical practitioners while maintaining strict privacy boundaries.
 - **Verified Peer Counseling**: Direct one-on-one messaging with approved peer supporters for everyday mental health guidance.
 
-### 🤖 24/7 AI Companion & Wellness Suite
-- **Empathetic AI Friend**: Powered by Google Gemini for active listening, validation, and therapeutic grounding.
+### 🤖 24/7 AI Companion (Chat & Live Voice Modes)
+- **Mode Selection Hub (`/companion`)**: Users can choose between two dedicated interaction experiences:
+  - **💬 Chat Mode (`/companion/chat`)**: Quiet, distraction-free messaging space with formatted AI replies, starter prompts, optional microphone dictation, and read-aloud audio controls.
+  - **🎙️ Live Voice Mode (`/companion/voice`)**: Immersive hands-free voice conversation featuring an animated glowing voice orb, real-time speech-to-text transcription, automatic spoken AI responses, **Hands-Free Auto-Listen** toggle, and collapsible session transcripts.
+- **Home Page Live Voice Interaction**: Interactive voice orb directly on the landing page above the Features section so visitors can talk to Echo immediately.
 - **AI Exercise Trainer**: Tailored workouts, stretching routines, and mindfulness sessions generated via Groq (Llama 3.3).
 - **AI Facial Mood Scanner**: In-browser facial emotion detection (Happy, Sad, Depressed, Tired) using `@vladmandic/face-api` via webcam or photo uploads.
 - **Spiritual Library & Sensory Games**: Osho discourses, Forest Walk, Cloud Watcher, and Mantra Meditation.
 
-### 🌌 Dynamic Room Themes
-- 5 interactive mood aesthetics with fluid glassmorphic styling:
+### 🌅 Interactive Dashboards & Sunset Sanctuary Themes
+- **Interactive Sanctuary Widget (`DailySerenityWidget`)**: Embedded in User, Doctor, and Volunteer dashboards with a live **4-4-6 Mindful Breathing Orb** (`Inhale 4s → Hold 4s → Exhale 6s`) and rotating role-tailored **Daily Sanctuary Reflections**.
+- **Tailored Role Dashboards**: Personalized welcome banners, quick-command action grids, and mobile-optimized views across User, Doctor, and Volunteer hubs.
+- **5 Dynamic Mood Aesthetics** (defaulting to **🌅 Amber Sunset** across all pages):
+  - 🌅 **Amber Sunset** *(Default)*
   - 🌌 **Celestial Twilight**
   - 🌲 **Deep Forest Sanctuary**
-  - 🌅 **Amber Serenity**
   - 🌊 **Deep Ocean Calm**
   - ✨ **Northern Lights**
+
+---
+
+## 📐 Architecture & Sequence Diagrams
+
+### System Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["Client Layer (Next.js App Router + Browser APIs)"]
+    UI["Role Dashboards & Home Voice Orb"]
+    Comp["AI Companion (/companion/chat & /companion/voice)"]
+    PdfGen["Echo Letterhead PDF Generator (jsPDF)"]
+    BrowserAI["Web Speech API (STT/TTS) & Face-API Mood Scan"]
+  end
+
+  subgraph AuthAPI["Auth & API Gateway (Next.js Route Handlers)"]
+    Clerk["Clerk Authentication & Role Guard"]
+    ChatAPI["/api/chat & /api/connections"]
+    RxAPI["/api/prescriptions & /api/prescriptions/view"]
+    TaskAPI["/api/tasks & /api/tasks/candidates (Email Masked)"]
+    AiAPI["/api/ai-companion & /api/exercise-trainer"]
+    MediaAPI["/api/posts & /api/blob (HTTP 206 Streaming)"]
+  end
+
+  subgraph SafetyAI["AI & Safety Moderation Engine"]
+    Mod["3-Layer Moderation (Lexical Rules + Gemini + Tavily)"]
+    LLM["AI Companion & Workout Models (OpenRouter / Groq)"]
+  end
+
+  subgraph Storage["Persistence, Cache & Media Storage"]
+    Mongo["MongoDB Atlas (Users, Chats, Prescriptions, Tasks, Posts)"]
+    Redis["Upstash Redis (Micro-Cache & Live Presence)"]
+    Blob["Vercel Blob (Photos, Videos & PDF Backups)"]
+  end
+
+  UI --> Clerk
+  Comp --> BrowserAI
+  Comp --> AiAPI
+  PdfGen --> RxAPI
+  UI --> ChatAPI
+  UI --> TaskAPI
+  UI --> MediaAPI
+
+  Clerk --> ChatAPI
+  Clerk --> RxAPI
+  Clerk --> TaskAPI
+  Clerk --> AiAPI
+  Clerk --> MediaAPI
+
+  ChatAPI --> Mod
+  AiAPI --> LLM
+  ChatAPI --> Mongo
+  ChatAPI --> Redis
+  RxAPI --> Mongo
+  RxAPI --> Blob
+  RxAPI --> Redis
+  TaskAPI --> Mongo
+  MediaAPI --> Mongo
+  MediaAPI --> Blob
+  MediaAPI --> Redis
+```
+
+### Sequence Diagram: Digital Prescription & AI Companion Voice Flow
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Doctor
+  actor Patient
+  participant UI as Echo Frontend (jsPDF + Web Speech)
+  participant RxAPI as /api/prescriptions
+  participant ViewAPI as /api/prescriptions/view
+  participant AI as /api/ai-companion
+  participant DB as MongoDB & Redis
+
+  Note over Doctor,Patient: Flow 1 - Digitally Signed Echo Letterhead Prescription
+  Doctor->>UI: Select Patient, Enter Medicines & Sign
+  UI->>UI: Generate A4 PDF on Echo Letterhead
+  UI->>RxAPI: POST prescription + pure Base64 PDF
+  RxAPI->>DB: Save Prescription & Push PDF Card to Chat
+  RxAPI->>DB: Invalidate Redis Chat Cache
+  RxAPI-->>UI: Return prescription & chatId
+  Patient->>ViewAPI: GET /api/prescriptions/view?id=...
+  ViewAPI->>DB: Verify Doctor/Patient/Chat Auth & Decode PDF
+  ViewAPI-->>Patient: Stream application/pdf (with auto-heal fallback)
+
+  Note over Patient,AI: Flow 2 - AI Companion Live Voice Interaction
+  Patient->>UI: Speak into Voice Orb (/companion/voice)
+  UI->>UI: SpeechRecognition transcribes speech
+  UI->>AI: POST /api/ai-companion (conversation history)
+  AI-->>UI: Empathetic plain-text response
+  UI->>Patient: SpeechSynthesis speaks reply & resumes listening
+```
 
 ---
 
@@ -94,16 +193,22 @@ echo/
 │   │   ├── ai-companion/       # Gemini AI conversational agent
 │   │   └── exercise-trainer/   # Groq-powered workout recommendations
 │   ├── apply/                  # Application forms (Volunteer, Doctor)
+│   ├── charity/                # Open-access mission & QR support page
 │   ├── chat/                   # Real-time chat interface with PDF prescriptions
 │   ├── community/              # Community feed with photo/video playback
-│   ├── dashboard/              # Role-based dashboards (User, Doctor, Admin)
+│   ├── companion/              # AI Companion hub (`/chat` text & `/voice` live orb)
+│   ├── dashboard/              # Role-based dashboards (User, Doctor, Volunteer, Admin)
 │   ├── doctors/                # Clinical directory
+│   ├── roles-overview/         # Interactive ecosystem & role capabilities guide
 │   ├── volunteers/             # Peer supporter directory with online/offline tabs
 │   ├── games/                  # Zen sensory experiences
 │   └── relaxation/             # Audio discourses & spiritual library
 ├── components/                 # Reusable React Components
+│   ├── DailySerenityWidget.tsx # Interactive 4-4-6 breathing orb & daily reflections
+│   ├── HomeVoiceSection.tsx    # Live voice interaction widget for the Home Page
 │   ├── DoctorMedicationSection.tsx # 3-step digital prescription builder & history
 │   ├── TaskAssignmentSection.tsx   # Privacy-safe patient selector & task assigner
+│   ├── VoiceControls.tsx       # Speech-to-text & text-to-speech controls
 │   ├── PhoneInput.tsx          # Country code selector with search & flags
 │   ├── BanAppealBanner.tsx     # Account suspension & appeal modal
 │   ├── ThemeToggle.tsx         # Dark/light & aesthetic theme switcher
